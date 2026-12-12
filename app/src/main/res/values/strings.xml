@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BYD Voice Mute</string>
+    <string name="app_description">Mutes one single spoken reminder: “do not shift gears while driving”.</string>
+    <string name="xposed_description">Silences only the “do not shift gears while driving” voice reminder. Every other reminder is left untouched.</string>
+</resources>

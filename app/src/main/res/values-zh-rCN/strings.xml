@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BYD 语音静音</string>
+    <string name="app_description">只静音一条语音提醒：「请勿在行驶中切换挡位」。</string>
+    <string name="xposed_description">只屏蔽「请勿在行驶中切换挡位」这一条语音提醒，其它所有提醒（安全带、开门、保养、胎压…）保持原样。</string>
+</resources>

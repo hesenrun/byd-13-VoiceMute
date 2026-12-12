@@ -1,0 +1,5 @@
+// Top-level build file. The Android plugin is declared here once and applied
+// in app/build.gradle, which is what Android Studio generates.
+plugins {
+    id 'com.android.application' version '9.3.3' apply false
+}

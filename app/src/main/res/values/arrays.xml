@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Default LSPosed scope. The module refuses to do anything outside this
+        package anyway (see Hook#TARGET_PACKAGE), so keep this list minimal:
+        adding system framework or com.byd.autovoice is not supported.
+    -->
+    <string-array name="xposed_scope">
+        <item>com.android.voicereminder</item>
+    </string-array>
+</resources>

@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "BYD-VoiceMute"
+include ':app'
+
+// Slow access to google()/mavenCentral() (e.g. from mainland China)? Add a
+// mirror at the TOP of both repository lists above, for example:
+//
+//   maven { url 'https://maven.aliyun.com/repository/google' }
+//   maven { url 'https://maven.aliyun.com/repository/public' }
+

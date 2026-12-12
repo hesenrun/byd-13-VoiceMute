@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+}
+
+// One key for every build type: this is a side-loaded module, and reusing the
+// same certificate lets `adb install -r` upgrade over previous releases.
+// Replace it (or point STORE_FILE elsewhere) if you sign your own builds.
+def keystore = rootProject.file('keystore/voicemute-debug.jks')
+
+android {
+    namespace = 'com.bydtool.voicemute'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.bydtool.voicemute'
+        minSdk = 24
+        targetSdk = 26
+        versionCode = 41
+        versionName = '4.1'
+    }
+
+    signingConfigs {
+        release {
+            storeFile = keystore
+            storePassword = 'voicemute'
+            keyAlias = 'voicemute'
+            keyPassword = 'voicemute'
+            // The head unit is Android 10; keep all three schemes so the APK
+            // also installs cleanly on older/newer devices.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.release
+        }
+        release {
+            minifyEnabled = false
+            signingConfig = signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        // A hook-only APK without activities trips a few "unused resource"
+        // style checks; they are not build failures here.
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+base {
+    archivesName = 'BYD-VoiceMute'
+}
+
+dependencies {
+    // Provided by LSPosed at runtime; it must never be packaged into the APK.
+    compileOnly files('libs/api-82.jar')
+}
+
+configurations.configureEach {
+    // AGP 9 ships built-in Kotlin support and adds kotlin-stdlib (plus
+    // org.jetbrains:annotations) to the runtime classpath. This module is plain
+    // Java, so drop them: otherwise the APK grows to ~2 MB of unused Kotlin.
+    exclude group: 'org.jetbrains.kotlin'
+    exclude group: 'org.jetbrains', module: 'annotations'
+}
+
+// Used by CI to name the release asset (./gradlew -q printVersionName).
+tasks.register('printVersionName') {
+    def versionName = android.defaultConfig.versionName
+    doLast { println versionName }
+}

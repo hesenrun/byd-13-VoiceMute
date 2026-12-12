@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    LSPosed module manifest.
+
+    Needed by LSPosed:
+      xposedmodule      marks this APK as a module
+      xposeddescription short text under the module name
+      xposedminversion  minimum Xposed API (93 = LSPosed)
+      xposedscope       packages the module wants enabled by default
+
+    Package name, version and SDK levels are declared in app/build.gradle
+    (`namespace`, `applicationId`, `defaultConfig`), not here.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:description="@string/app_description"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+
+        <meta-data
+            android:name="xposeddescription"
+            android:resource="@string/xposed_description" />
+
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+
+        <!-- Pre-selects the scope; LSPosed still lets the user change it. -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+    </application>
+</manifest>
